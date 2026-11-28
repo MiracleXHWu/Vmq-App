@@ -1,0 +1,24 @@
+# ========== IDE 配置文件 ==========
+.vscode/
+
+# 签名文件（重要！）
+
+
+# ========== 编译输出 ==========
+/build/
+*/build/
+
+# ========== Gradle 缓存 ==========
+.gradle/
+*/.gradle/
+
+# ========== 本地配置（含密钥）==========
+local.properties
+keystore.properties
+*.jks
+*.keystore
+!debug.keystore
+
+# ========== APK 发布包 ==========
+*.aab
+*.ap_
