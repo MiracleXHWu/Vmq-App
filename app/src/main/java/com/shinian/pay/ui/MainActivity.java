@@ -1439,11 +1439,11 @@ public class MainActivity extends AppCompatActivity implements OnLongClickListen
         }
     }
 
-    //打开作者网站
+    //打开作者网站（项目主页）
     public void openAuthorWebsite(View v) {
         try {
             Intent intent = new Intent(Intent.ACTION_VIEW);
-            intent.setData(Uri.parse("https://shinian-a.github.io/"));
+            intent.setData(Uri.parse("https://github.com/MiracleXHWu/Vmq-App"));
             startActivity(intent);
         } catch (Exception e) {
             Toast.makeText(this, "无法打开网页，请检查浏览器设置", Toast.LENGTH_SHORT).show();

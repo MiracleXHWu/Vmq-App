@@ -14,10 +14,8 @@
 
 # ========== 本地配置（含密钥）==========
 local.properties
-keystore.properties
 *.jks
 *.keystore
-!debug.keystore
 
 # ========== APK 发布包 ==========
 *.aab
