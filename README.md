@@ -20,7 +20,10 @@
 ## PC服务端：[PC_Vmq_Pro_Server](https://github.com/hulisang/vmqphp): 已从php5.1升级至php8.0，兼容性更好。
 
 ## 免部署支持个人收款：[青柚支付](https://www.resfox.dpdns.org)
-如果不想自己安装，可以直接用我部署好的，3分钟注册完即可使用：https://www.resfox.dpdns.org
+如果不想自己安装，可以直接用我部署好的，3分钟注册完即可使用，具体界面如下：
+
+<img src="README.assets\ScreenShot_225832_215.png" style="zoom: 67%;" />
+<img src="README.assets\ScreenShot001.png" style="zoom: 67%;" />
 
 ## 安装使用
 
