@@ -19,6 +19,8 @@
 ## PC安卓端监控/官网：[Android_Vmq_Pro](https://github.com/MiracleXHWu/Vmq-App)：去广告版优化版（本项目）
 ## PC服务端：[PC_Vmq_Pro_Server](https://github.com/hulisang/vmqphp): 已从php5.1升级至php8.0，兼容性更好。
 
+## 免部署支持个人收款：[青柚支付](https://www.resfox.dpdns.org)
+如果不想自己安装，可以直接用我部署好的，3分钟注册完即可使用：https://www.resfox.dpdns.org
 
 ## 安装使用
 
@@ -36,7 +38,7 @@
 #### IntelliJ IDEA 构建
 ```code
 # 克隆项目到本地
-git clone https://github.com/shinian-a/Vmq-App.git
+git clone https://github.com/MiracleXHWu/Vmq-App.git
 
 # 使用 IntelliJ IDEA 打开项目(请提前安装Android插件)
 # 等待 Gradle 同步完成
