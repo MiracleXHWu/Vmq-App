@@ -1118,6 +1118,40 @@ public class MainActivity extends AppCompatActivity implements OnLongClickListen
     }
 
     /**
+     * 解析配置数据，兼容以下格式：
+     * host/key
+     * http://host/key
+     * https://host/key
+     * 返回长度为 2 的数组 {host, key}；格式不合法时返回 null。
+     */
+    private String[] parseConfigData(String raw) {
+        if (raw == null) {
+            return null;
+        }
+        String s = raw.trim();
+        if (s.isEmpty()) {
+            return null;
+        }
+        // 去掉协议头（网站可能下发带 http:// 或 https:// 的完整地址）
+        if (s.regionMatches(true, 0, "http://", 0, 7)) {
+            s = s.substring(7);
+        } else if (s.regionMatches(true, 0, "https://", 0, 8)) {
+            s = s.substring(8);
+        }
+        // 去掉末尾多余的斜杠，避免 "http://host/key/" 被拆成多余段
+        while (s.endsWith("/")) {
+            s = s.substring(0, s.length() - 1);
+        }
+        String[] tmp = s.split("/");
+        if (tmp.length != 2 || tmp[0].trim().isEmpty() || tmp[1].trim().isEmpty()) {
+            return null;
+        }
+        tmp[0] = tmp[0].trim();
+        tmp[1] = tmp[1].trim();
+        return tmp;
+    }
+
+    /**
      * 扫码结果处理
      */
     @Override
@@ -1128,8 +1162,8 @@ public class MainActivity extends AppCompatActivity implements OnLongClickListen
             Bundle bundle = data.getExtras();
             String scanResult = bundle.getString(AppConstants.INTENT_EXTRA_KEY_QR_SCAN);
 
-            String[] tmp = scanResult.split("/");
-            if (tmp.length != 2) {
+            String[] tmp = parseConfigData(scanResult);
+            if (tmp == null) {
                 Toast.makeText(MainActivity.this, "二维码错误，请您扫描网站上显示的二维码!", Toast.LENGTH_SHORT).show();
                 return;
             }
@@ -1199,8 +1233,8 @@ public class MainActivity extends AppCompatActivity implements OnLongClickListen
             public void onClick(DialogInterface dialog, int which) {
 
                 String scanResult = inputServer.getText().toString();
-                String[] tmp = scanResult.split("/");
-                if (tmp.length != 2) {
+                String[] tmp = parseConfigData(scanResult);
+                if (tmp == null) {
                     Toast.makeText(MainActivity.this, "数据不能为空或数据错误!", Toast.LENGTH_SHORT).show();
                     return;
                 }

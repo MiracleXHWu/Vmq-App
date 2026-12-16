@@ -11,6 +11,7 @@
 3. 删除了打赏逻辑代码、 收款码图片；
 4. 删除了不必要的跳转，如跳转到QQ群；
 4. 去除了冗余第三方 SDK，如微博、QQ、邮件、腾讯统计等 6 个无引用 jar包（原本会在 APK 中残留 `libwbsafeedit` 等文件）
+5. 原本App 解析扫码结果时要求格式为 host/key（无协议头），新增支持host/key、http://host/key、https://host/key、带尾斜杠的写法等配置数据。
 
 效果：安装包从7.7M下降到2.8M，**功能完全一致**且**精简无广告**。 
 
@@ -19,7 +20,7 @@
 ## PC安卓端监控/官网：[Android_Vmq_Pro](https://github.com/MiracleXHWu/Vmq-App)：去广告版优化版（本项目）
 ## PC服务端：[PC_Vmq_Pro_Server](https://github.com/hulisang/vmqphp): 已从php5.1升级至php8.0，兼容性更好。
 
-## 免部署支持个人收款：[青柚支付](https://www.resfox.dpdns.org)
+## 免部署支持个人收款：[青柚支付](https://vpay.resfox.dpdns.org)
 如果不想自己安装，可以直接用我部署好的，3分钟注册完即可使用，具体界面如下：
 
 <img src="README.assets\ScreenShot_225832_215.png" style="zoom: 67%;" />
